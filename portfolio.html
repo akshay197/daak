@@ -1,0 +1,231 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Werk — Daak</title>
+<meta name="description" content="Een selectie van ons werk: huisstijlen, websites en apps van Daak.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#000E01;color:#C9D1CA}
+a{color:#C9D1CA}a:hover{color:#FFFFFF}
+.dk *{box-sizing:border-box}
+.dk ::selection{background:var(--neon);color:#000E01}
+.dk a:focus-visible,.dk button:focus-visible{outline:2px solid var(--neon);outline-offset:4px;border-radius:6px}
+.dk-syne{font-family:'Syne','Arial Black',sans-serif}
+.dk-head{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.dk-nav a{text-decoration:none;position:relative}
+.dk-nav a.dk-u::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--neon);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.dk-nav a.dk-u:hover::after{transform:scaleX(1)}
+.dk-cta{transition:transform .25s ease, box-shadow .25s ease}
+.dk-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--neon);color:#000E01}
+
+/* 3D wordmark */
+.dk-stage{perspective:1100px;perspective-origin:50% 40%}
+.dk-word{display:inline-block;transform-style:preserve-3d;transform:rotateX(calc(var(--my,0) * -16deg)) rotateY(calc(var(--mx,0) * 22deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dk-ltr{display:inline-block;transform-style:preserve-3d;text-shadow:1px 1px 0 #00D80B,2px 2px 0 #00B809,3px 3px 0 #009A08,4px 4px 0 #007D06,5px 5px 0 #006305,6px 6px 0 #004A04,8px 10px 24px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1), text-shadow .5s ease}
+.dk-ltr:hover{transform:translateZ(60px) translateY(-0.06em) rotateX(10deg)}
+@keyframes dkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-0.03em)}}
+.dk-f1{animation:dkFloat 6s ease-in-out infinite}
+.dk-f2{animation:dkFloat 6s .4s ease-in-out infinite}
+.dk-f3{animation:dkFloat 6s .8s ease-in-out infinite}
+.dk-f4{animation:dkFloat 6s 1.2s ease-in-out infinite}
+
+.dk-frame{position:absolute;border:2px solid var(--line);border-radius:12px;pointer-events:none;transition:border-color .6s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+.dk-par1{transform:translate3d(calc(var(--mx,0) * -14px),calc(var(--my,0) * -10px),0)}
+.dk-par2{transform:translate3d(calc(var(--mx,0) * 18px),calc(var(--my,0) * 12px),0)}
+.dk:hover .dk-frame{border-color:var(--line-hi)}
+.dk-hero-card{transition:box-shadow .8s ease}
+.dk-hero:hover .dk-hero-card{box-shadow:0 0 0 1px rgba(0,255,13,.14), 0 40px 120px -40px rgba(0,255,13,.35)}
+
+/* rotating word */
+.dk-words{display:inline-flex;flex-direction:column;height:1.12em;overflow:hidden;vertical-align:bottom;perspective:400px}
+.dk-words span{display:block;height:1.12em;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+
+/* 3D tilt cards */
+.dk-tilt{perspective:1000px}
+.dk-tilt-in{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dk-card-img{overflow:hidden;border-radius:12px;background:#171B1E;transform:translateZ(30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.dk-card-img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06) translate3d(calc(var(--ry,0deg) / 1deg * -1px),calc(var(--rx,0deg) / 1deg * 1px),0);filter:saturate(.75) brightness(.9);transition:transform .6s cubic-bezier(.2,.8,.2,1), filter .8s ease}
+.dk-proj:hover .dk-card-img img{filter:saturate(1.05) brightness(1)}
+.dk-glare{position:absolute;inset:0;border-radius:12px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(0,255,13,.16), transparent 55%);opacity:0;transition:opacity .4s ease;transform:translateZ(31px)}
+.dk-proj:hover .dk-glare{opacity:1}
+.dk-more{text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.dk-more .dk-bar{display:inline-block;width:32px;height:1px;background:currentColor;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.dk-proj:hover .dk-more,.dk-more:hover{color:var(--neon)}
+.dk-proj:hover .dk-more .dk-bar,.dk-more:hover .dk-bar{width:64px}
+
+/* 3D flip service cards */
+.dk-flip{perspective:1400px;min-height:380px}
+.dk-flip-in{position:relative;width:100%;height:100%;min-height:380px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.dk-flip:hover .dk-flip-in,.dk-flip.is-open .dk-flip-in{transform:rotateY(180deg)}
+.dk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.dk-back{transform:rotateY(180deg)}
+.dk-cube-wrap{perspective:600px;width:96px;height:96px}
+.dk-cube{position:relative;width:64px;height:64px;margin:16px;transform-style:preserve-3d;animation:dkSpin 14s linear infinite}
+.dk-cube span{position:absolute;inset:0;border:1.5px solid var(--neon);background:rgba(0,255,13,.05)}
+.dk-cube span:nth-child(1){transform:translateZ(32px)}
+.dk-cube span:nth-child(2){transform:rotateY(180deg) translateZ(32px)}
+.dk-cube span:nth-child(3){transform:rotateY(90deg) translateZ(32px)}
+.dk-cube span:nth-child(4){transform:rotateY(-90deg) translateZ(32px)}
+.dk-cube span:nth-child(5){transform:rotateX(90deg) translateZ(32px)}
+.dk-cube span:nth-child(6){transform:rotateX(-90deg) translateZ(32px)}
+.dk-ring{position:relative;width:64px;height:64px;margin:16px;transform-style:preserve-3d;animation:dkSpin 12s linear infinite reverse}
+.dk-ring span{position:absolute;inset:0;border:1.5px solid var(--neon);border-radius:50%}
+.dk-ring span:nth-child(2){transform:rotateY(60deg)}
+.dk-ring span:nth-child(3){transform:rotateY(120deg)}
+.dk-ring span:nth-child(4){transform:rotateX(90deg)}
+@keyframes dkSpin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.dk-flipbtn{background:none;border:1px solid #2A3A2C;color:#C9D1CA;border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;align-self:flex-start;transition:border-color .3s ease,color .3s ease}
+.dk-flipbtn:hover{border-color:var(--neon);color:var(--neon)}
+
+/* process steps */
+.dk-step{transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s ease}
+.dk-step:hover{transform:translateY(-6px) rotateX(4deg);border-color:var(--neon)}
+
+@keyframes dkIn{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
+.dk-in{animation:dkIn 1s cubic-bezier(.2,.8,.2,1) both}
+.dk-in2{animation:dkIn 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.dk-in3{animation:dkIn 1s .3s cubic-bezier(.2,.8,.2,1) both}
+@media (max-width:760px){.dk-frame{display:none}.dk-nav-links{display:none}.dk-ltr{text-shadow:1px 1px 0 #00B809,2px 2px 0 #007D06,3px 3px 0 #004A04}}
+@media (hover:none){.dk-flip:hover .dk-flip-in{transform:none}.dk-flip.is-open .dk-flip-in{transform:rotateY(180deg)}}
+@media (prefers-reduced-motion:reduce){.dk *,.dk *::after{transition:none!important;animation:none!important}}
+</style>
+<style>
+.pf-filter{background:none;border:1px solid #2A3A2C;color:#C9D1CA;border-radius:999px;padding:10px 20px;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.pf-filter:hover{border-color:var(--neon);color:var(--neon)}
+.pf-filter[aria-pressed="true"]{background:var(--neon);border-color:var(--neon);color:#000E01;font-weight:700}
+.pf-card{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pf-card.pf-hide{display:none}
+.pf-card:nth-child(odd){grid-column:1 / -1}
+.pf-grid.pf-filtered .pf-card:nth-child(odd){grid-column:auto}
+.pf-ticker{overflow:hidden;border-block:1px solid #1C2A1E;padding-block:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.pf-track{display:flex;gap:40px;width:max-content;animation:pfScroll 38s linear infinite;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,4vw,48px);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px #3B5A3E;white-space:nowrap}
+.pf-track span:nth-child(4n+1){color:#00FF0D;-webkit-text-stroke:0}
+.pf-dot{-webkit-text-stroke:0;color:#7F5301}
+@keyframes pfScroll{to{transform:translateX(-33.333%)}}
+.pf-reveal{opacity:.001;transform:translateY(40px)}
+.pf-reveal.is-in{opacity:1;transform:none}
+@media (max-width:860px){.pf-card:nth-child(odd){grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.pf-track{animation:none}.pf-reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="dk" id="dkRoot" style="--neon:#00FF0D;--line:#7F5301;--line-hi:#B87A0A;position:relative;overflow:hidden;background:#000E01;color:#C9D1CA;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:300;min-height:100vh">
+
+<div class="dk-frame dk-par1" aria-hidden="true" style="left:-24px;top:28px;width:calc(50% - 470px + 280px);height:520px;border-left:0"></div>
+<div class="dk-frame dk-par2" aria-hidden="true" style="right:-24px;top:420px;width:calc(50% - 600px + 360px);height:200px;border-right:0"></div>
+<div class="dk-frame dk-par1" aria-hidden="true" style="left:-24px;top:1500px;width:calc(50% - 600px + 220px);height:280px;border-left:0"></div>
+
+<div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)">
+
+<nav class="dk-nav" aria-label="Hoofdmenu" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:28px">
+<a class="dk-syne" href="index.html" style="font-weight:800;font-size:22px;letter-spacing:-.02em;color:#00FF0D">Daak</a>
+<div style="display:flex;align-items:center;gap:28px;font-size:14px;font-weight:400">
+<div class="dk-nav-links" style="display:flex;gap:28px">
+<a class="dk-u" href="index.html#services">diensten</a>
+<a class="dk-u" href="portfolio.html" aria-current="page" style="color:#00FF0D">werk</a>
+<a class="dk-u" href="index.html#process">werkwijze</a>
+<a class="dk-u" href="index.html#contact">contact</a>
+</div>
+<a class="dk-cta" href="index.html#contact" style="background:#00FF0D;color:#000E01;font-weight:700;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center">start je project</a>
+</div>
+</nav>
+
+<header class="dk-hero" style="position:relative;padding-block:clamp(24px,5vw,64px) clamp(40px,6vw,72px)">
+<p class="dk-in" style="margin:0 0 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400">geselecteerd werk · 4 projecten</p>
+<h1 class="dk-stage dk-syne dk-in2" aria-label="Werk" style="position:relative;margin:0;font-weight:800;font-size:clamp(88px,22vw,300px);line-height:.88;letter-spacing:-.04em;color:#00FF0D;white-space:nowrap;user-select:none"><span class="dk-word" aria-hidden="true"><span class="dk-ltr dk-f1">W</span><span class="dk-ltr dk-f2">e</span><span class="dk-ltr dk-f3">r</span><span class="dk-ltr dk-f4">k</span></span></h1>
+<p class="dk-in3" style="margin:28px 0 0;max-width:560px;font-size:clamp(17px,1.6vw,20px);line-height:1.7">Huisstijlen, websites en apps die we vanaf nul ontwerpen. Elk project op maat, rond de mensen die ermee werken.</p>
+</header>
+
+<div class="pf-ticker" aria-hidden="true"><div class="pf-track"><span>Seven Chakra</span><span class="pf-dot">✦</span><span>HvA Organizer</span><span class="pf-dot">✦</span><span>De Boekenzoeker</span><span class="pf-dot">✦</span><span>Plog de dag</span><span class="pf-dot">✦</span><span>Seven Chakra</span><span class="pf-dot">✦</span><span>HvA Organizer</span><span class="pf-dot">✦</span><span>De Boekenzoeker</span><span class="pf-dot">✦</span><span>Plog de dag</span><span class="pf-dot">✦</span><span>Seven Chakra</span><span class="pf-dot">✦</span><span>HvA Organizer</span><span class="pf-dot">✦</span><span>De Boekenzoeker</span><span class="pf-dot">✦</span><span>Plog de dag</span><span class="pf-dot">✦</span></div></div>
+
+<section aria-label="Projecten" style="padding-block:clamp(40px,6vw,72px) clamp(72px,10vw,128px);display:flex;flex-direction:column;gap:40px">
+<div role="group" aria-label="Filter projecten" style="display:flex;flex-wrap:wrap;gap:10px">
+<button class="pf-filter" data-f="all" aria-pressed="true">alles</button>
+<button class="pf-filter" data-f="branding" aria-pressed="false">branding</button>
+<button class="pf-filter" data-f="web" aria-pressed="false">websites</button>
+<button class="pf-filter" data-f="app" aria-pressed="false">apps</button>
+</div>
+<div id="pfGrid" class="pf-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(56px,8vw,104px) clamp(32px,5vw,72px)">
+<article id="seven-chakra" class="dk-proj pf-card" data-cats="branding web" style="display:flex;flex-direction:column;gap:24px">
+<div class="dk-tilt"><div class="dk-tilt-in" style="position:relative">
+<a href="https://akshaykumar.nl/seven-chakra" target="_blank" rel="noopener" aria-label="Bekijk Seven Chakra" class="dk-card-img" style="display:block;aspect-ratio:13 / 10"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/11ee125c-e7f2-4da4-a023-d42f5d51fe83_rwc_13x0x2973x2230x1280.png?h=692664d1cb05b085b18b92c34cde4ace" alt="Seven Chakra: logo en website op een laptop" loading="lazy"></a>
+<div class="dk-glare" aria-hidden="true"></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400"><span style="color:#00FF0D">01</span> · huisstijl + website · 2026</p>
+<h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#EEF2EE">Seven Chakra</h2>
+<p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Waar traditie, erfgoed en innovatie samenkomen. Een eigen huisstijl met logo en een website die de Indiase smaken van Seven Chakra laat proeven.</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">branding</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">logo</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">website</li></ul>
+<a class="dk-more" href="https://akshaykumar.nl/seven-chakra" target="_blank" rel="noopener" style="font-size:13px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;min-height:44px"><span class="dk-bar"></span>bekijk project</a>
+</div></article>
+<article id="hva-organizer" class="dk-proj pf-card" data-cats="app" style="display:flex;flex-direction:column;gap:24px">
+<div class="dk-tilt"><div class="dk-tilt-in" style="position:relative">
+<a href="https://akshaykumar.nl/hva-organizer" target="_blank" rel="noopener" aria-label="Bekijk HvA Organizer" class="dk-card-img" style="display:block;aspect-ratio:13 / 10"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/c8e1d498-7071-442a-8cbf-b95604139509_rwc_13x0x2973x2230x1280.png?h=dd8f37de94e509ab03456d6e99c9882c" alt="HvA Organizer: mobiele app met rooster en deadlines" loading="lazy"></a>
+<div class="dk-glare" aria-hidden="true"></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400"><span style="color:#00FF0D">02</span> · app-ontwerp · 2026</p>
+<h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#EEF2EE">HvA Organizer</h2>
+<p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Een mobiele app die studenten van de HvA helpt: je rooster, roosterwijzigingen en deadlines op één overzichtelijke plek.</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">app</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">UX/UI</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">mobiel</li></ul>
+<a class="dk-more" href="https://akshaykumar.nl/hva-organizer" target="_blank" rel="noopener" style="font-size:13px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;min-height:44px"><span class="dk-bar"></span>bekijk project</a>
+</div></article>
+<article id="boekenzoeker" class="dk-proj pf-card" data-cats="web" style="display:flex;flex-direction:column;gap:24px">
+<div class="dk-tilt"><div class="dk-tilt-in" style="position:relative">
+<a href="https://akshaykumar.nl/boekenzoeker" target="_blank" rel="noopener" aria-label="Bekijk De Boekenzoeker" class="dk-card-img" style="display:block;aspect-ratio:13 / 10"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/9c35c8ce-0b24-4a70-85ac-1ce9f18b8ba5_rwc_13x0x2973x2230x1280.png?h=bd78a909cb494e18cae6ece28b69ee4b" alt="De Boekenzoeker op een tablet" loading="lazy"></a>
+<div class="dk-glare" aria-hidden="true"></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400"><span style="color:#00FF0D">03</span> · website · 2026</p>
+<h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#EEF2EE">De Boekenzoeker</h2>
+<p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Lezen op niveau in de schoolbibliotheek. Kinderen vinden zelf het perfecte boek, op basis van leesniveau, lijst en categorie.</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">website</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">UX/UI</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">onderwijs</li></ul>
+<a class="dk-more" href="https://akshaykumar.nl/boekenzoeker" target="_blank" rel="noopener" style="font-size:13px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;min-height:44px"><span class="dk-bar"></span>bekijk project</a>
+</div></article>
+<article id="plog-de-dag" class="dk-proj pf-card" data-cats="app web" style="display:flex;flex-direction:column;gap:24px">
+<div class="dk-tilt"><div class="dk-tilt-in" style="position:relative">
+<a href="https://akshaykumar.nl/plog-de-dag" target="_blank" rel="noopener" aria-label="Bekijk Plog de dag" class="dk-card-img" style="display:block;aspect-ratio:13 / 10"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/d5a043de-aab0-40d0-ba66-3792ee82d306_rwc_13x0x2973x2230x1280.png?h=37d8b6a2d9b6736fb38f648d2d641326" alt="Plog de dag: mobiele website over zwerfafval rapen tijdens het hardlopen" loading="lazy"></a>
+<div class="dk-glare" aria-hidden="true"></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400"><span style="color:#00FF0D">04</span> · app + website · 2026</p>
+<h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#EEF2EE">Plog de dag</h2>
+<p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Verzamel zoveel mogelijk zwerfafval tijdens je hardloopronde door de stad. Een frisse, groene merkbeleving rond ploggen.</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">app</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">branding</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">duurzaamheid</li></ul>
+<a class="dk-more" href="https://akshaykumar.nl/plog-de-dag" target="_blank" rel="noopener" style="font-size:13px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;min-height:44px"><span class="dk-bar"></span>bekijk project</a>
+</div></article>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;padding-block:clamp(24px,5vw,56px) clamp(96px,12vw,160px);max-width:680px">
+<h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(42px,6.4vw,80px);line-height:1;letter-spacing:-.04em;color:#C9D1CA">jouw project<br><span style="color:#00FF0D">is de volgende.</span></h2>
+<p style="margin:0;font-size:18px;line-height:1.7">Vertel ons over je plannen. We reageren binnen één werkdag met een eerste idee en een duidelijke prijs.</p>
+<div><a class="dk-cta" href="index.html#contact" style="background:#00FF0D;color:#000E01;font-weight:700;padding:16px 28px;border-radius:999px;min-height:52px;display:inline-flex;align-items:center;font-size:16px">start je project</a></div>
+</section>
+
+<footer style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px;border-top:1px solid #1C2A1E;font-size:13px;color:#8F9A91;font-weight:400">
+<span>© 2026 Daak · websites &amp; branding op maat</span>
+<a href="index.html" style="text-decoration:none">← terug naar home</a>
+</footer>
+</div></div>
+
+<script>
+(function(){
+var root=document.getElementById('dkRoot');
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+root.addEventListener('pointermove',function(e){var r=root.getBoundingClientRect();root.style.setProperty('--mx',((e.clientX-r.left)/Math.max(1,r.width)-.5).toFixed(3));root.style.setProperty('--my',(e.clientY/Math.max(1,window.innerHeight)-.5).toFixed(3));});
+document.querySelectorAll('.dk-tilt').forEach(function(el){
+ el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;el.style.setProperty('--ry',((px-.5)*14).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*10).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100).toFixed(1)+'%');el.style.setProperty('--gy',(py*100).toFixed(1)+'%');});
+ el.addEventListener('pointerleave',function(){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');});
+});
+var grid=document.getElementById('pfGrid'),cards=[].slice.call(grid.querySelectorAll('.pf-card'));
+document.querySelectorAll('.pf-filter').forEach(function(b){b.addEventListener('click',function(){
+ var f=b.getAttribute('data-f');
+ document.querySelectorAll('.pf-filter').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+ grid.classList.toggle('pf-filtered',f!=='all');
+ cards.forEach(function(c){c.classList.toggle('pf-hide',f!=='all'&&c.getAttribute('data-cats').split(' ').indexOf(f)<0);});
+});});
+if(!reduce&&'IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.12});
+ cards.forEach(function(c){c.classList.add('pf-reveal');io.observe(c);});
+}
+})();
+</script>
+</body></html>
