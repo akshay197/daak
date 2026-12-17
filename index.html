@@ -86,6 +86,52 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 @media (max-width:760px){.dk-frame{display:none}.dk-nav-links{display:none}.dk-ltr{text-shadow:1px 1px 0 #00B809,2px 2px 0 #007D06,3px 3px 0 #004A04}}
 @media (hover:none){.dk-flip:hover .dk-flip-in{transform:none}.dk-flip.is-open .dk-flip-in{transform:rotateY(180deg)}}
 @media (prefers-reduced-motion:reduce){.dk *,.dk *::after{transition:none!important;animation:none!important}}
+
+/* ===== responsive: telefoon + tablet ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+.dk{min-height:100vh;min-height:100svh}
+.dk a,.dk button{-webkit-tap-highlight-color:transparent}
+.dk-cta{text-decoration:none}
+.dk-more{text-decoration:none}
+.dk-burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;flex:none;border:1px solid #2A3A2C;border-radius:999px;background:none;cursor:pointer;color:#00FF0D;padding:0}
+.dk-burger span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .25s}
+.dk-burger span::before,.dk-burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}
+.dk-burger span::before{top:-7px}.dk-burger span::after{top:7px}
+.dk-nav.is-open .dk-burger span{background:transparent}
+.dk-nav.is-open .dk-burger span::before{transform:translateY(7px) rotate(45deg)}
+.dk-nav.is-open .dk-burger span::after{transform:translateY(-7px) rotate(-45deg)}
+.dk-menu{display:none;flex:1 0 100%;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:#070F08;padding:4px 20px 20px}
+.dk-menu a{display:flex;align-items:center;min-height:54px;border-bottom:1px solid #1C2A1E;text-decoration:none;font-size:18px;font-weight:600;color:#EEF2EE}
+.dk-menu a.is-current{color:#00FF0D}
+.dk-menu a.dk-cta{margin-top:18px;border:0;justify-content:center;background:#00FF0D;color:#000E01;font-weight:700;border-radius:999px}
+@media (min-width:701px){.dk-menu{display:none!important}}
+@media (max-width:1100px){
+ .dk-h1{font-size:min(22vw,260px)!important}
+ .dk-hero-card{height:clamp(260px,44vw,400px)!important}
+}
+@media (max-width:700px){
+ .dk-nav{padding-block:16px!important}
+ .dk-nav-links{display:none!important}
+ .dk-burger{display:inline-flex}
+ .dk-nav.is-open .dk-menu{display:flex}
+ .dk-nav>div{gap:12px!important}
+ .dk-hint{display:none!important}
+ .dk-flip,.dk-flip-in{min-height:340px}
+ .dk-face{padding:24px}
+ .pf-filter{padding:10px 16px}
+ footer{flex-direction:column}
+}
+@media (max-width:520px){
+ .dk-h1{font-size:19.5vw!important}
+ .dk-nav-cta{display:none!important}
+ .dk-hero-card{height:300px!important}
+ .dk-ltr{text-shadow:1px 1px 0 #00B809,2px 2px 0 #007D06,3px 3px 0 #004A04}
+}
+@media (hover:none){.dk-cta:hover{transform:none;box-shadow:none}.dk-step:hover{transform:none}}
+@supports (padding:max(0px)){
+ .dk-wrap{padding-inline:max(clamp(16px,4vw,48px),env(safe-area-inset-left),env(safe-area-inset-right))}
+}
 </style>
 <div class="dk" id="dkRoot" style="--neon: #00FF0D; --line: #7F5301; --line-hi: #B87A0A; position: relative; overflow: hidden; background: #000E01; color: #C9D1CA; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 300; min-height: 100vh">
 
@@ -95,7 +141,7 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 <div class="dk-frame dk-par2" aria-hidden="true" style="right: -24px; top: 3020px; width: calc(50% - 600px + 120px); height: 330px; border-right: 0"></div>
 <div class="dk-frame dk-par1" aria-hidden="true" style="right: -24px; top: 3310px; width: calc(50% - 600px + 440px); height: 180px; border-right: 0"></div>
 
-<div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px)">
+<div class="dk-wrap" style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px)">
 
 <nav class="dk-nav" aria-label="Hoofdmenu" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px">
 <a class="dk-syne" href="#top" style="font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: #00FF0D">Daak</a>
@@ -106,16 +152,24 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 <a class="dk-u" href="#process">werkwijze</a>
 <a class="dk-u" href="#contact">contact</a>
 </div>
-<a class="dk-cta" href="#contact" style="background: #00FF0D; color: #000E01; font-weight: 700; padding: 12px 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">start je project</a>
+<a class="dk-cta dk-nav-cta" href="#contact" style="background: #00FF0D; color: #000E01; font-weight: 700; padding: 12px 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">start je project</a>
+<button class="dk-burger" id="dkBurger" type="button" aria-expanded="false" aria-controls="dkMenu" aria-label="Open menu"><span></span></button>
+</div>
+<div class="dk-menu" id="dkMenu">
+<a href="#services">diensten</a>
+<a href="portfolio.html">werk</a>
+<a href="#process">werkwijze</a>
+<a href="#contact">contact</a>
+<a class="dk-cta" href="#contact">start je project</a>
 </div>
 </nav>
 
 <header id="top" class="dk-hero" style="position: relative; padding-top: clamp(8px, 2vw, 24px)">
-<h1 class="dk-stage dk-syne dk-in" aria-label="Daak" style="position: relative; z-index: 2; margin: 0 0 -0.26em; font-weight: 800; font-size: clamp(96px, 25vw, 320px); line-height: 0.86; letter-spacing: -0.04em; color: #00FF0D; white-space: nowrap; user-select: none"><span class="dk-word" aria-hidden="true"><span class="dk-ltr dk-f1">D</span><span class="dk-ltr dk-f2">a</span><span class="dk-ltr dk-f3">a</span><span class="dk-ltr dk-f4">k</span></span></h1>
+<h1 class="dk-h1 dk-stage dk-syne dk-in" aria-label="Daak" style="position: relative; z-index: 2; margin: 0 0 -0.26em; font-weight: 800; font-size: clamp(96px, 25vw, 320px); line-height: 0.86; letter-spacing: -0.04em; color: #00FF0D; white-space: nowrap; user-select: none"><span class="dk-word" aria-hidden="true"><span class="dk-ltr dk-f1">D</span><span class="dk-ltr dk-f2">a</span><span class="dk-ltr dk-f3">a</span><span class="dk-ltr dk-f4">k</span></span></h1>
 <div class="dk-hero-card dk-in2" style="position: relative; z-index: 1; height: clamp(280px, 36vw, 440px); border-radius: 14px; overflow: hidden; background: #16191D">
 <canvas id="dkCanvas" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <p style="position: absolute; left: 24px; bottom: 20px; margin: 0; max-width: 340px; font-size: 15px; line-height: 1.5; color: #C9D1CA; font-weight: 400">Websites en branding op maat voor ondernemers.</p>
-<p style="position: absolute; right: 20px; bottom: 20px; margin: 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7E8A80; font-weight: 400">beweeg om te ontdekken</p>
+<p class="dk-hint" style="position: absolute; right: 20px; bottom: 20px; margin: 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7E8A80; font-weight: 400">beweeg om te ontdekken</p>
 </div>
 </header>
 
@@ -262,9 +316,9 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 var root=document.getElementById('dkRoot'),cv=document.getElementById('dkCanvas');
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var mx=0,my=0,tx=0,ty=0,t=0,accent='#00FF0D';
-root.addEventListener('pointermove',function(e){var r=root.getBoundingClientRect();tx=(e.clientX-r.left)/Math.max(1,r.width)-0.5;ty=e.clientY/Math.max(1,window.innerHeight)-0.5;root.style.setProperty('--mx',tx.toFixed(3));root.style.setProperty('--my',ty.toFixed(3));});
+root.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;var r=root.getBoundingClientRect();tx=(e.clientX-r.left)/Math.max(1,r.width)-0.5;ty=e.clientY/Math.max(1,window.innerHeight)-0.5;root.style.setProperty('--mx',tx.toFixed(3));root.style.setProperty('--my',ty.toFixed(3));});
 document.querySelectorAll('.dk-tilt').forEach(function(el){
- el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;el.style.setProperty('--ry',((px-0.5)*14).toFixed(2)+'deg');el.style.setProperty('--rx',((0.5-py)*10).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100).toFixed(1)+'%');el.style.setProperty('--gy',(py*100).toFixed(1)+'%');});
+ el.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;el.style.setProperty('--ry',((px-0.5)*14).toFixed(2)+'deg');el.style.setProperty('--rx',((0.5-py)*10).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100).toFixed(1)+'%');el.style.setProperty('--gy',(py*100).toFixed(1)+'%');});
  el.addEventListener('pointerleave',function(){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');});
 });
 document.querySelectorAll('[data-flip]').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.dk-flip');var o=c.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});});
@@ -332,6 +386,16 @@ function draw(){
     ctx.globalCompositeOperation = 'source-over';
 }
 function loop(){draw();requestAnimationFrame(loop);}requestAnimationFrame(loop);
+})();
+
+(function(){
+var nav=document.querySelector('.dk-nav'),b=document.getElementById('dkBurger');
+if(!nav||!b)return;
+function set(o){nav.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Sluit menu':'Open menu');}
+b.addEventListener('click',function(){set(!nav.classList.contains('is-open'));});
+nav.querySelectorAll('.dk-menu a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>700)set(false);});
 })();
 </script>
 

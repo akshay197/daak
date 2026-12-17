@@ -105,6 +105,52 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 .pf-reveal.is-in{opacity:1;transform:none}
 @media (max-width:860px){.pf-card:nth-child(odd){grid-column:auto}}
 @media (prefers-reduced-motion:reduce){.pf-track{animation:none}.pf-reveal{opacity:1;transform:none}}
+
+/* ===== responsive: telefoon + tablet ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+.dk{min-height:100vh;min-height:100svh}
+.dk a,.dk button{-webkit-tap-highlight-color:transparent}
+.dk-cta{text-decoration:none}
+.dk-more{text-decoration:none}
+.dk-burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;flex:none;border:1px solid #2A3A2C;border-radius:999px;background:none;cursor:pointer;color:#00FF0D;padding:0}
+.dk-burger span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .25s}
+.dk-burger span::before,.dk-burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}
+.dk-burger span::before{top:-7px}.dk-burger span::after{top:7px}
+.dk-nav.is-open .dk-burger span{background:transparent}
+.dk-nav.is-open .dk-burger span::before{transform:translateY(7px) rotate(45deg)}
+.dk-nav.is-open .dk-burger span::after{transform:translateY(-7px) rotate(-45deg)}
+.dk-menu{display:none;flex:1 0 100%;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:#070F08;padding:4px 20px 20px}
+.dk-menu a{display:flex;align-items:center;min-height:54px;border-bottom:1px solid #1C2A1E;text-decoration:none;font-size:18px;font-weight:600;color:#EEF2EE}
+.dk-menu a.is-current{color:#00FF0D}
+.dk-menu a.dk-cta{margin-top:18px;border:0;justify-content:center;background:#00FF0D;color:#000E01;font-weight:700;border-radius:999px}
+@media (min-width:701px){.dk-menu{display:none!important}}
+@media (max-width:1100px){
+ .dk-h1{font-size:min(22vw,260px)!important}
+ .dk-hero-card{height:clamp(260px,44vw,400px)!important}
+}
+@media (max-width:700px){
+ .dk-nav{padding-block:16px!important}
+ .dk-nav-links{display:none!important}
+ .dk-burger{display:inline-flex}
+ .dk-nav.is-open .dk-menu{display:flex}
+ .dk-nav>div{gap:12px!important}
+ .dk-hint{display:none!important}
+ .dk-flip,.dk-flip-in{min-height:340px}
+ .dk-face{padding:24px}
+ .pf-filter{padding:10px 16px}
+ footer{flex-direction:column}
+}
+@media (max-width:520px){
+ .dk-h1{font-size:19.5vw!important}
+ .dk-nav-cta{display:none!important}
+ .dk-hero-card{height:300px!important}
+ .dk-ltr{text-shadow:1px 1px 0 #00B809,2px 2px 0 #007D06,3px 3px 0 #004A04}
+}
+@media (hover:none){.dk-cta:hover{transform:none;box-shadow:none}.dk-step:hover{transform:none}}
+@supports (padding:max(0px)){
+ .dk-wrap{padding-inline:max(clamp(16px,4vw,48px),env(safe-area-inset-left),env(safe-area-inset-right))}
+}
 </style></head><body>
 <div class="dk" id="dkRoot" style="--neon:#00FF0D;--line:#7F5301;--line-hi:#B87A0A;position:relative;overflow:hidden;background:#000E01;color:#C9D1CA;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:300;min-height:100vh">
 
@@ -112,7 +158,7 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 <div class="dk-frame dk-par2" aria-hidden="true" style="right:-24px;top:420px;width:calc(50% - 600px + 360px);height:200px;border-right:0"></div>
 <div class="dk-frame dk-par1" aria-hidden="true" style="left:-24px;top:1500px;width:calc(50% - 600px + 220px);height:280px;border-left:0"></div>
 
-<div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)">
+<div class="dk-wrap" style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)">
 
 <nav class="dk-nav" aria-label="Hoofdmenu" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:28px">
 <a class="dk-syne" href="index.html" style="font-weight:800;font-size:22px;letter-spacing:-.02em;color:#00FF0D">Daak</a>
@@ -123,13 +169,21 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 <a class="dk-u" href="index.html#process">werkwijze</a>
 <a class="dk-u" href="index.html#contact">contact</a>
 </div>
-<a class="dk-cta" href="index.html#contact" style="background:#00FF0D;color:#000E01;font-weight:700;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center">start je project</a>
+<a class="dk-cta dk-nav-cta" href="index.html#contact" style="background:#00FF0D;color:#000E01;font-weight:700;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center">start je project</a>
+<button class="dk-burger" id="dkBurger" type="button" aria-expanded="false" aria-controls="dkMenu" aria-label="Open menu"><span></span></button>
+</div>
+<div class="dk-menu" id="dkMenu">
+<a href="index.html#services">diensten</a>
+<a href="portfolio.html" class="is-current" aria-current="page">werk</a>
+<a href="index.html#process">werkwijze</a>
+<a href="index.html#contact">contact</a>
+<a class="dk-cta" href="index.html#contact">start je project</a>
 </div>
 </nav>
 
 <header class="dk-hero" style="position:relative;padding-block:clamp(24px,5vw,64px) clamp(40px,6vw,72px)">
 <p class="dk-in" style="margin:0 0 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400">geselecteerd werk · 4 projecten</p>
-<h1 class="dk-stage dk-syne dk-in2" aria-label="Werk" style="position:relative;margin:0;font-weight:800;font-size:clamp(88px,22vw,300px);line-height:.88;letter-spacing:-.04em;color:#00FF0D;white-space:nowrap;user-select:none"><span class="dk-word" aria-hidden="true"><span class="dk-ltr dk-f1">W</span><span class="dk-ltr dk-f2">e</span><span class="dk-ltr dk-f3">r</span><span class="dk-ltr dk-f4">k</span></span></h1>
+<h1 class="dk-h1 dk-stage dk-syne dk-in2" aria-label="Werk" style="position:relative;margin:0;font-weight:800;font-size:clamp(88px,22vw,300px);line-height:.88;letter-spacing:-.04em;color:#00FF0D;white-space:nowrap;user-select:none"><span class="dk-word" aria-hidden="true"><span class="dk-ltr dk-f1">W</span><span class="dk-ltr dk-f2">e</span><span class="dk-ltr dk-f3">r</span><span class="dk-ltr dk-f4">k</span></span></h1>
 <p class="dk-in3" style="margin:28px 0 0;max-width:560px;font-size:clamp(17px,1.6vw,20px);line-height:1.7">Huisstijlen, websites en apps die we vanaf nul ontwerpen. Elk project op maat, rond de mensen die ermee werken.</p>
 </header>
 
@@ -210,9 +264,9 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 (function(){
 var root=document.getElementById('dkRoot');
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-root.addEventListener('pointermove',function(e){var r=root.getBoundingClientRect();root.style.setProperty('--mx',((e.clientX-r.left)/Math.max(1,r.width)-.5).toFixed(3));root.style.setProperty('--my',(e.clientY/Math.max(1,window.innerHeight)-.5).toFixed(3));});
+root.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;var r=root.getBoundingClientRect();root.style.setProperty('--mx',((e.clientX-r.left)/Math.max(1,r.width)-.5).toFixed(3));root.style.setProperty('--my',(e.clientY/Math.max(1,window.innerHeight)-.5).toFixed(3));});
 document.querySelectorAll('.dk-tilt').forEach(function(el){
- el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;el.style.setProperty('--ry',((px-.5)*14).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*10).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100).toFixed(1)+'%');el.style.setProperty('--gy',(py*100).toFixed(1)+'%');});
+ el.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;el.style.setProperty('--ry',((px-.5)*14).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*10).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100).toFixed(1)+'%');el.style.setProperty('--gy',(py*100).toFixed(1)+'%');});
  el.addEventListener('pointerleave',function(){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');});
 });
 var grid=document.getElementById('pfGrid'),cards=[].slice.call(grid.querySelectorAll('.pf-card'));
@@ -226,6 +280,16 @@ if(!reduce&&'IntersectionObserver' in window){
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.12});
  cards.forEach(function(c){c.classList.add('pf-reveal');io.observe(c);});
 }
+})();
+
+(function(){
+var nav=document.querySelector('.dk-nav'),b=document.getElementById('dkBurger');
+if(!nav||!b)return;
+function set(o){nav.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Sluit menu':'Open menu');}
+b.addEventListener('click',function(){set(!nav.classList.contains('is-open'));});
+nav.querySelectorAll('.dk-menu a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>700)set(false);});
 })();
 </script>
 </body></html>
