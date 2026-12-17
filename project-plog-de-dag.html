@@ -1,0 +1,294 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plog de dag — Daak</title>
+<meta name="description" content="Verzamel zoveel mogelijk zwerfafval tijdens je hardloopronde door de stad. Een frisse, groene merkbeleving rond ploggen.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000E01">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23000E01'%2F%3E%3Ctext%20x%3D'32'%20y%3D'47'%20font-size%3D'42'%20font-weight%3D'800'%20text-anchor%3D'middle'%20fill%3D'%2300FF0D'%20font-family%3D'Arial%20Black%2CArial%2Csans-serif'%3ED%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Daak">
+<meta property="og:title" content="Plog de dag — Daak"><meta property="og:description" content="Verzamel zoveel mogelijk zwerfafval tijdens je hardloopronde door de stad. Een frisse, groene merkbeleving rond ploggen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#000E01;color:#C9D1CA}
+a{color:#C9D1CA}a:hover{color:#FFFFFF}
+.dk *{box-sizing:border-box}
+.dk ::selection{background:var(--neon);color:#000E01}
+.dk a:focus-visible,.dk button:focus-visible{outline:2px solid var(--neon);outline-offset:4px;border-radius:6px}
+.dk-syne{font-family:'Syne','Arial Black',sans-serif}
+.dk-head{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.dk-nav a{text-decoration:none;position:relative}
+.dk-nav a.dk-u::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--neon);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.dk-nav a.dk-u:hover::after{transform:scaleX(1)}
+.dk-cta{transition:transform .25s ease, box-shadow .25s ease}
+.dk-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--neon);color:#000E01}
+
+/* 3D wordmark */
+.dk-stage{perspective:1100px;perspective-origin:50% 40%}
+.dk-word{display:inline-block;transform-style:preserve-3d;transform:rotateX(calc(var(--my,0) * -16deg)) rotateY(calc(var(--mx,0) * 22deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dk-ltr{display:inline-block;transform-style:preserve-3d;text-shadow:1px 1px 0 #00D80B,2px 2px 0 #00B809,3px 3px 0 #009A08,4px 4px 0 #007D06,5px 5px 0 #006305,6px 6px 0 #004A04,8px 10px 24px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1), text-shadow .5s ease}
+.dk-ltr:hover{transform:translateZ(60px) translateY(-0.06em) rotateX(10deg)}
+@keyframes dkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-0.03em)}}
+.dk-f1{animation:dkFloat 6s ease-in-out infinite}
+.dk-f2{animation:dkFloat 6s .4s ease-in-out infinite}
+.dk-f3{animation:dkFloat 6s .8s ease-in-out infinite}
+.dk-f4{animation:dkFloat 6s 1.2s ease-in-out infinite}
+
+.dk-frame{position:absolute;border:2px solid var(--line);border-radius:12px;pointer-events:none;transition:border-color .6s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+.dk-par1{transform:translate3d(calc(var(--mx,0) * -14px),calc(var(--my,0) * -10px),0)}
+.dk-par2{transform:translate3d(calc(var(--mx,0) * 18px),calc(var(--my,0) * 12px),0)}
+.dk:hover .dk-frame{border-color:var(--line-hi)}
+.dk-hero-card{transition:box-shadow .8s ease}
+.dk-hero:hover .dk-hero-card{box-shadow:0 0 0 1px rgba(0,255,13,.14), 0 40px 120px -40px rgba(0,255,13,.35)}
+
+/* rotating word */
+.dk-words{display:inline-flex;flex-direction:column;height:1.12em;overflow:hidden;vertical-align:bottom;perspective:400px}
+.dk-words span{display:block;height:1.12em;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+
+/* 3D tilt cards */
+.dk-tilt{perspective:1000px}
+.dk-tilt-in{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dk-card-img{overflow:hidden;border-radius:12px;background:#171B1E;transform:translateZ(30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.dk-card-img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06) translate3d(calc(var(--ry,0deg) / 1deg * -1px),calc(var(--rx,0deg) / 1deg * 1px),0);filter:saturate(.75) brightness(.9);transition:transform .6s cubic-bezier(.2,.8,.2,1), filter .8s ease}
+.dk-proj:hover .dk-card-img img{filter:saturate(1.05) brightness(1)}
+.dk-glare{position:absolute;inset:0;border-radius:12px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(0,255,13,.16), transparent 55%);opacity:0;transition:opacity .4s ease;transform:translateZ(31px)}
+.dk-proj:hover .dk-glare{opacity:1}
+.dk-more{text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.dk-more .dk-bar{display:inline-block;width:32px;height:1px;background:currentColor;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.dk-proj:hover .dk-more,.dk-more:hover{color:var(--neon)}
+.dk-proj:hover .dk-more .dk-bar,.dk-more:hover .dk-bar{width:64px}
+
+/* 3D flip service cards */
+.dk-flip{perspective:1400px;min-height:380px}
+.dk-flip-in{position:relative;width:100%;height:100%;min-height:380px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.dk-flip:hover .dk-flip-in,.dk-flip.is-open .dk-flip-in{transform:rotateY(180deg)}
+.dk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.dk-back{transform:rotateY(180deg)}
+.dk-cube-wrap{perspective:600px;width:96px;height:96px}
+.dk-cube{position:relative;width:64px;height:64px;margin:16px;transform-style:preserve-3d;animation:dkSpin 14s linear infinite}
+.dk-cube span{position:absolute;inset:0;border:1.5px solid var(--neon);background:rgba(0,255,13,.05)}
+.dk-cube span:nth-child(1){transform:translateZ(32px)}
+.dk-cube span:nth-child(2){transform:rotateY(180deg) translateZ(32px)}
+.dk-cube span:nth-child(3){transform:rotateY(90deg) translateZ(32px)}
+.dk-cube span:nth-child(4){transform:rotateY(-90deg) translateZ(32px)}
+.dk-cube span:nth-child(5){transform:rotateX(90deg) translateZ(32px)}
+.dk-cube span:nth-child(6){transform:rotateX(-90deg) translateZ(32px)}
+.dk-ring{position:relative;width:64px;height:64px;margin:16px;transform-style:preserve-3d;animation:dkSpin 12s linear infinite reverse}
+.dk-ring span{position:absolute;inset:0;border:1.5px solid var(--neon);border-radius:50%}
+.dk-ring span:nth-child(2){transform:rotateY(60deg)}
+.dk-ring span:nth-child(3){transform:rotateY(120deg)}
+.dk-ring span:nth-child(4){transform:rotateX(90deg)}
+@keyframes dkSpin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.dk-flipbtn{background:none;border:1px solid #2A3A2C;color:#C9D1CA;border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;align-self:flex-start;transition:border-color .3s ease,color .3s ease}
+.dk-flipbtn:hover{border-color:var(--neon);color:var(--neon)}
+
+/* process steps */
+.dk-step{transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s ease}
+.dk-step:hover{transform:translateY(-6px) rotateX(4deg);border-color:var(--neon)}
+
+@keyframes dkIn{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
+.dk-in{animation:dkIn 1s cubic-bezier(.2,.8,.2,1) both}
+.dk-in2{animation:dkIn 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.dk-in3{animation:dkIn 1s .3s cubic-bezier(.2,.8,.2,1) both}
+@media (max-width:760px){.dk-frame{display:none}.dk-nav-links{display:none}.dk-ltr{text-shadow:1px 1px 0 #00B809,2px 2px 0 #007D06,3px 3px 0 #004A04}}
+@media (hover:none){.dk-flip:hover .dk-flip-in{transform:none}.dk-flip.is-open .dk-flip-in{transform:rotateY(180deg)}}
+@media (prefers-reduced-motion:reduce){.dk *,.dk *::after{transition:none!important;animation:none!important}}
+</style>
+<style>
+.pf-filter{background:none;border:1px solid #2A3A2C;color:#C9D1CA;border-radius:999px;padding:10px 20px;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.pf-filter:hover{border-color:var(--neon);color:var(--neon)}
+.pf-filter[aria-pressed="true"]{background:var(--neon);border-color:var(--neon);color:#000E01;font-weight:700}
+.pf-card{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pf-card.pf-hide{display:none!important}
+.pf-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.pf-card.pf-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.pf-card.pf-flip .dk-tilt{order:2}
+.pf-card .pf-text{display:flex;flex-direction:column;gap:16px}
+@media (max-width:860px){.pf-card,.pf-card.pf-flip{grid-template-columns:minmax(0,1fr);gap:28px}.pf-card.pf-flip .dk-tilt{order:0}}
+.pf-ticker{overflow:hidden;border-block:1px solid #1C2A1E;padding-block:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.pf-track{display:flex;gap:40px;width:max-content;animation:pfScroll 38s linear infinite;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,4vw,48px);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px #3B5A3E;white-space:nowrap}
+.pf-track span:nth-child(4n+1){color:#00FF0D;-webkit-text-stroke:0}
+.pf-dot{-webkit-text-stroke:0;color:#7F5301}
+@keyframes pfScroll{to{transform:translateX(-33.333%)}}
+.pf-reveal{opacity:.001;transform:translateY(40px)}
+.pf-reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-track{animation:none}.pf-reveal{opacity:1;transform:none}}
+
+/* ===== responsive: telefoon + tablet ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+.dk{min-height:100vh;min-height:100svh}
+.dk a,.dk button{-webkit-tap-highlight-color:transparent}
+.dk-cta{text-decoration:none}
+.dk-more{text-decoration:none}
+.dk-burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;flex:none;border:1px solid #2A3A2C;border-radius:999px;background:none;cursor:pointer;color:#00FF0D;padding:0}
+.dk-burger span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .25s}
+.dk-burger span::before,.dk-burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}
+.dk-burger span::before{top:-7px}.dk-burger span::after{top:7px}
+.dk-nav.is-open .dk-burger span{background:transparent}
+.dk-nav.is-open .dk-burger span::before{transform:translateY(7px) rotate(45deg)}
+.dk-nav.is-open .dk-burger span::after{transform:translateY(-7px) rotate(-45deg)}
+.dk-menu{display:none;flex:1 0 100%;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:#070F08;padding:4px 20px 20px}
+.dk-menu a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;border-bottom:1px solid #1C2A1E;text-decoration:none;font-size:18px;font-weight:600;color:#EEF2EE}
+.dk-menu a.is-current{color:#00FF0D}
+.dk-menu a.dk-cta{margin-top:18px;border:0;justify-content:center;background:#00FF0D;color:#000E01;font-weight:700;border-radius:999px}
+@media (min-width:701px){.dk-menu{display:none!important}}
+@media (max-width:1100px){
+ .dk-h1{font-size:min(22vw,260px)!important}
+ .dk-hero-card{height:clamp(260px,44vw,400px)!important}
+}
+@media (max-width:900px) and (min-width:701px){.dk-nav-links{gap:18px!important}.dk-nav>div{gap:18px!important}}
+@media (max-width:700px){
+ .dk-nav{padding-block:16px!important}
+ .dk-nav-links{display:none!important}
+ .dk-burger{display:inline-flex}
+ .dk-nav.is-open .dk-menu{display:flex}
+ .dk-nav>div{gap:12px!important}
+ .dk-hint{display:none!important}
+ .dk-flip,.dk-flip-in{min-height:340px}
+ .dk-face{padding:24px}
+ .pf-filter{padding:10px 16px}
+ footer{flex-direction:column}
+}
+@media (max-width:520px){
+ .dk-h1{font-size:19.5vw!important}
+ .dk-nav-cta{display:none!important}
+ .dk-hero-card{height:300px!important}
+ .dk-ltr{text-shadow:1px 1px 0 #00B809,2px 2px 0 #007D06,3px 3px 0 #004A04}
+}
+@media (hover:none){.dk-cta:hover{transform:none;box-shadow:none}.dk-step:hover{transform:none}}
+@supports (padding:max(0px)){
+ .dk-wrap{padding-inline:max(clamp(16px,4vw,48px),env(safe-area-inset-left),env(safe-area-inset-right))}
+}
+</style><style id="ux">
+/* ===== UX: vaste header, toegankelijkheid, gebruiksgemak ===== */
+:root{--nav-h:76px;padding-top:0}
+@media (max-width:700px){:root{--nav-h:80px}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.skip-link{position:absolute;left:16px;top:-80px;z-index:100;background:#00FF0D;color:#000E01!important;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;transition:top .2s ease}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.dk-wrap{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))!important}
+.dk-nav{position:fixed!important;top:0;left:0;right:0;z-index:60;box-sizing:border-box;min-height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-block:calc(16px + env(safe-area-inset-top,0px)) 16px!important;padding-inline:max(clamp(16px,4vw,48px),calc((100% - 1200px)/2 + clamp(16px,4vw,48px)),env(safe-area-inset-left),env(safe-area-inset-right));background:rgba(0,14,1,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s ease,background .3s ease}
+.dk-nav.is-scrolled{border-bottom-color:#1C2A1E;background:rgba(0,14,1,.95)}
+.dk-nav.is-open{background:#000E01;max-height:100vh;max-height:100dvh;overflow-y:auto}
+.dk-nav-links a{display:inline-flex;align-items:center;min-height:44px}
+.dk-nav-links a.dk-u::after{bottom:8px}
+.dk-cta:active,.ct-send:active{transform:scale(.97)}
+.ds-side{top:calc(var(--nav-h) + 24px)!important}
+.pf-ticker:hover .pf-track{animation-play-state:paused}
+.ct-field input::placeholder,.ct-field textarea::placeholder{color:#7D897F}
+.ct-field input[aria-invalid="true"],.ct-field textarea[aria-invalid="true"]{border-color:#FF6B6B}
+.ct-fe{margin:0;font-size:13px;line-height:1.5;color:#FFB4B4}
+</style><style>
+.pj-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:13px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;color:#C9D1CA;text-decoration:none}
+.pj-back:hover{color:#00FF0D}
+.pj-fig{margin:0 auto;width:100%;max-width:860px;border:1px solid #7F5301;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -30px rgba(0,255,13,.18)}
+.pj-fig img{display:block;width:100%;height:auto}
+.pj-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(24px,3vw,40px)}
+.pj-mc{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:inherit}
+.pj-mc .dk-card-img{aspect-ratio:13 / 10;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pj-mc:hover .dk-card-img{transform:translateY(-4px)}
+.pj-mc:hover h3{color:#00FF0D!important}
+.pj-mc h3{transition:color .25s ease}
+</style></head><body>
+<div class="dk" id="dkRoot" style="--neon:#00FF0D;--line:#7F5301;--line-hi:#B87A0A;position:relative;overflow:hidden;background:#000E01;color:#C9D1CA;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:300;min-height:100vh">
+<a class="skip-link" href="#main">Ga naar inhoud</a>
+
+<div class="dk-frame dk-par1" aria-hidden="true" style="left:-24px;top:28px;width:calc(50% - 470px + 280px);height:520px;border-left:0"></div>
+<div class="dk-frame dk-par2" aria-hidden="true" style="right:-24px;top:420px;width:calc(50% - 600px + 360px);height:200px;border-right:0"></div>
+<div class="dk-frame dk-par1" aria-hidden="true" style="left:-24px;top:1500px;width:calc(50% - 600px + 220px);height:280px;border-left:0"></div>
+
+<div class="dk-wrap" style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)">
+
+<nav class="dk-nav" aria-label="Hoofdmenu" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:28px">
+<a class="dk-syne" href="index.html" style="font-weight:800;font-size:22px;letter-spacing:-.02em;color:#00FF0D">Daak</a>
+<div style="display:flex;align-items:center;gap:28px;font-size:14px;font-weight:400">
+<div class="dk-nav-links" style="display:flex;gap:28px">
+<a class="dk-u" href="portfolio.html" aria-current="page" style="color:#00FF0D">werk</a>
+<a class="dk-u" href="werkwijze.html">werkwijze</a>
+<a class="dk-u" href="diensten.html">diensten</a>
+<a class="dk-u" href="over-ons.html">over ons</a>
+<a class="dk-u" href="contact.html">contact</a>
+</div>
+<a class="dk-cta dk-nav-cta" href="contact.html" style="background:#00FF0D;color:#000E01;font-weight:700;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center">start je project</a>
+<button class="dk-burger" id="dkBurger" type="button" aria-expanded="false" aria-controls="dkMenu" aria-label="Open menu"><span></span></button>
+</div>
+<div class="dk-menu" id="dkMenu">
+<a href="portfolio.html" class="is-current" aria-current="page">werk</a>
+<a href="werkwijze.html">werkwijze</a>
+<a href="diensten.html">diensten</a>
+<a href="over-ons.html">over ons</a>
+<a href="contact.html">contact</a>
+<a class="dk-cta" href="contact.html">start je project</a>
+</div>
+</nav>
+
+<main id="main" tabindex="-1" style="outline:none">
+<header class="dk-hero" style="position:relative;padding-block:clamp(16px,3vw,40px) clamp(40px,6vw,72px)">
+<a class="pj-back" href="portfolio.html"><span aria-hidden="true">←</span> alle projecten</a>
+<p class="dk-in" style="margin:clamp(28px,4vw,48px) 0 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400">website</p>
+<h1 class="dk-head dk-in2" style="margin:0;max-width:960px;font-weight:800;font-size:clamp(40px,7.4vw,92px);line-height:1;letter-spacing:-.04em;color:#FFFFFF">Plog de dag</h1>
+<p class="dk-in3" style="margin:28px 0 24px;max-width:600px;font-size:clamp(17px,1.6vw,20px);line-height:1.7">Verzamel zoveel mogelijk zwerfafval tijdens je hardloopronde door de stad. Een frisse, groene merkbeleving rond ploggen.</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">website</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">branding</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">duurzaamheid</li></ul>
+</header>
+
+<section aria-label="Projectoverzicht" style="padding-bottom:clamp(72px,10vw,128px)">
+<figure class="pj-fig"><img src="img/plog-de-dag.webp" width="304" height="2000" alt="Volledig projectoverzicht van Plog de dag: opdracht, uitgangspunten en uitwerking van het ontwerp." decoding="async"></figure>
+</section>
+
+<section aria-labelledby="meer-h" style="display:flex;flex-direction:column;gap:clamp(28px,4vw,48px);padding-bottom:clamp(72px,10vw,128px)">
+<h2 id="meer-h" class="dk-head" style="margin:0;font-weight:800;font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.03em;color:#FFFFFF">meer werk</h2>
+<div class="pj-more">
+<a class="pj-mc" href="project-hva-organizer.html" aria-label="Bekijk HvA Organizer">
+<div class="dk-card-img"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/c8e1d498-7071-442a-8cbf-b95604139509_rwc_13x0x2973x2230x1280.png?h=dd8f37de94e509ab03456d6e99c9882c" alt="HvA Organizer: mobiele app met rooster en deadlines" loading="lazy" decoding="async"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91">app-ontwerp</span><h3 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1.1;color:#FFFFFF">HvA Organizer</h3></div>
+</a>
+<a class="pj-mc" href="project-boekenzoeker.html" aria-label="Bekijk De Boekenzoeker">
+<div class="dk-card-img"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/9c35c8ce-0b24-4a70-85ac-1ce9f18b8ba5_rwc_13x0x2973x2230x1280.png?h=bd78a909cb494e18cae6ece28b69ee4b" alt="De Boekenzoeker op een tablet" loading="lazy" decoding="async"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91">app-ontwerp</span><h3 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1.1;color:#FFFFFF">De Boekenzoeker</h3></div>
+</a>
+<a class="pj-mc" href="project-seven-chakra.html" aria-label="Bekijk Seven Chakra">
+<div class="dk-card-img"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/11ee125c-e7f2-4da4-a023-d42f5d51fe83_rwc_13x0x2973x2230x1280.png?h=692664d1cb05b085b18b92c34cde4ace" alt="Seven Chakra: logo en website op een laptop" loading="lazy" decoding="async"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91">huisstijl + website</span><h3 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1.1;color:#FFFFFF">Seven Chakra</h3></div>
+</a>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;padding-block:clamp(24px,5vw,56px) clamp(96px,12vw,160px);max-width:680px">
+<h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(42px,6.4vw,80px);line-height:1;letter-spacing:-.04em;color:#C9D1CA">jouw project<br><span style="color:#00FF0D">is de volgende.</span></h2>
+<p style="margin:0;font-size:18px;line-height:1.7">Vertel ons over je plannen. We reageren binnen één werkdag met een eerste idee en een duidelijke prijs.</p>
+<div><a class="dk-cta" href="contact.html" style="background:#00FF0D;color:#000E01;font-weight:700;padding:16px 28px;border-radius:999px;min-height:52px;display:inline-flex;align-items:center;font-size:16px">start je project</a></div>
+</section>
+</main>
+<footer style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px;border-top:1px solid #1C2A1E;font-size:13px;color:#8F9A91;font-weight:400">
+<span>© 2026 Daak · websites &amp; branding op maat</span>
+<span>Amsterdam · KvK coming soon</span>
+</footer>
+</div></div>
+
+<script>
+(function(){
+var nav=document.querySelector('.dk-nav'),b=document.getElementById('dkBurger');
+if(!nav||!b)return;
+function set(o){nav.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Sluit menu':'Open menu');}
+b.addEventListener('click',function(){set(!nav.classList.contains('is-open'));});
+nav.querySelectorAll('.dk-menu a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>700)set(false);});
+})();
+</script>
+<script>
+(function(){
+var nav=document.querySelector('.dk-nav');if(!nav)return;
+function s(){nav.classList.toggle('is-scrolled',window.scrollY>8);}
+s();window.addEventListener('scroll',s,{passive:true});
+document.addEventListener('click',function(e){
+ if(!nav.classList.contains('is-open')||nav.contains(e.target))return;
+ nav.classList.remove('is-open');var b=document.getElementById('dkBurger');
+ if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');}
+});
+})();
+</script>
+</body></html>
