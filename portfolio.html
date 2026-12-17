@@ -94,13 +94,11 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 .pf-filter[aria-pressed="true"]{background:var(--neon);border-color:var(--neon);color:#000E01;font-weight:700}
 .pf-card{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .pf-card.pf-hide{display:none!important}
-.pf-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
-.pf-card.pf-l{grid-column:span 8}
-.pf-card.pf-s{grid-column:span 4;align-self:end}
-.pf-card.pf-s h2{font-size:clamp(24px,2.3vw,30px)!important}
-.pf-card.pf-s .dk-card-img{aspect-ratio:13 / 10}
-.pf-grid.pf-filtered .pf-card.pf-l,.pf-grid.pf-filtered .pf-card.pf-s{grid-column:span 6;align-self:start}
-@media (max-width:900px){.pf-grid .pf-card.pf-l,.pf-grid .pf-card.pf-s,.pf-grid.pf-filtered .pf-card.pf-l,.pf-grid.pf-filtered .pf-card.pf-s{grid-column:1 / -1}.pf-card.pf-s h2{font-size:clamp(30px,6vw,40px)!important}}
+.pf-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.pf-card.pf-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.pf-card.pf-flip .dk-tilt{order:2}
+.pf-card .pf-text{display:flex;flex-direction:column;gap:16px}
+@media (max-width:860px){.pf-card,.pf-card.pf-flip{grid-template-columns:minmax(0,1fr);gap:28px}.pf-card.pf-flip .dk-tilt{order:0}}
 .pf-ticker{overflow:hidden;border-block:1px solid #1C2A1E;padding-block:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .pf-track{display:flex;gap:40px;width:max-content;animation:pfScroll 38s linear infinite;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,4vw,48px);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px #3B5A3E;white-space:nowrap}
 .pf-track span:nth-child(4n+1){color:#00FF0D;-webkit-text-stroke:0}
@@ -203,49 +201,49 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <button class="pf-filter" data-f="web" aria-pressed="false">websites</button>
 <button class="pf-filter" data-f="app" aria-pressed="false">apps</button>
 </div>
-<div id="pfGrid" class="pf-grid" style="display:grid;column-gap:clamp(20px,2.6vw,32px);row-gap:clamp(48px,7vw,88px) clamp(32px,5vw,72px)">
-<article id="hva-organizer" class="dk-proj pf-card pf-l" data-cats="app" style="display:flex;flex-direction:column;gap:24px">
+<div id="pfGrid" class="pf-grid" style="display:flex;flex-direction:column;gap:clamp(88px,11vw,168px)">
+<article id="hva-organizer" class="dk-proj pf-card" data-cats="app">
 <div class="dk-tilt"><div class="dk-tilt-in" style="position:relative">
 <a href="https://akshaykumar.nl/hva-organizer" target="_blank" rel="noopener" aria-label="Bekijk HvA Organizer" class="dk-card-img" style="display:block;aspect-ratio:13 / 10"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/c8e1d498-7071-442a-8cbf-b95604139509_rwc_13x0x2973x2230x1280.png?h=dd8f37de94e509ab03456d6e99c9882c" alt="HvA Organizer: mobiele app met rooster en deadlines" loading="lazy"></a>
 <div class="dk-glare" aria-hidden="true"></div>
 </div></div>
-<div style="display:flex;flex-direction:column;gap:14px">
+<div class="pf-text">
 <p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400"><span style="color:#00FF0D">01</span> · app-ontwerp · 2026</p>
 <h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#EEF2EE">HvA Organizer</h2>
 <p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Een mobiele app die studenten van de HvA helpt: je rooster, roosterwijzigingen en deadlines op één overzichtelijke plek.</p>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">app</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">UX/UI</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">mobiel</li></ul>
 <a class="dk-more" href="https://akshaykumar.nl/hva-organizer" target="_blank" rel="noopener" style="font-size:13px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;min-height:44px"><span class="dk-bar"></span>bekijk project</a>
 </div></article>
-<article id="seven-chakra" class="dk-proj pf-card pf-s" data-cats="branding web" style="display:flex;flex-direction:column;gap:24px">
+<article id="seven-chakra" class="dk-proj pf-card" data-cats="branding web">
 <div class="dk-tilt"><div class="dk-tilt-in" style="position:relative">
 <a href="https://akshaykumar.nl/seven-chakra" target="_blank" rel="noopener" aria-label="Bekijk Seven Chakra" class="dk-card-img" style="display:block;aspect-ratio:13 / 10"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/11ee125c-e7f2-4da4-a023-d42f5d51fe83_rwc_13x0x2973x2230x1280.png?h=692664d1cb05b085b18b92c34cde4ace" alt="Seven Chakra: logo en website op een laptop" loading="lazy"></a>
 <div class="dk-glare" aria-hidden="true"></div>
 </div></div>
-<div style="display:flex;flex-direction:column;gap:14px">
+<div class="pf-text">
 <p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400"><span style="color:#00FF0D">02</span> · huisstijl + website · 2026</p>
 <h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#EEF2EE">Seven Chakra</h2>
 <p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Waar traditie, erfgoed en innovatie samenkomen. Een eigen huisstijl met logo en een website die de Indiase smaken van Seven Chakra laat proeven.</p>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">branding</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">logo</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">website</li></ul>
 <a class="dk-more" href="https://akshaykumar.nl/seven-chakra" target="_blank" rel="noopener" style="font-size:13px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;min-height:44px"><span class="dk-bar"></span>bekijk project</a>
 </div></article>
-<article id="boekenzoeker" class="dk-proj pf-card pf-l" data-cats="app" style="display:flex;flex-direction:column;gap:24px">
+<article id="boekenzoeker" class="dk-proj pf-card" data-cats="app">
 <div class="dk-tilt"><div class="dk-tilt-in" style="position:relative">
 <a href="https://akshaykumar.nl/boekenzoeker" target="_blank" rel="noopener" aria-label="Bekijk De Boekenzoeker" class="dk-card-img" style="display:block;aspect-ratio:13 / 10"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/9c35c8ce-0b24-4a70-85ac-1ce9f18b8ba5_rwc_13x0x2973x2230x1280.png?h=bd78a909cb494e18cae6ece28b69ee4b" alt="De Boekenzoeker op een tablet" loading="lazy"></a>
 <div class="dk-glare" aria-hidden="true"></div>
 </div></div>
-<div style="display:flex;flex-direction:column;gap:14px">
+<div class="pf-text">
 <p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400"><span style="color:#00FF0D">03</span> · app-ontwerp · 2026</p>
 <h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#EEF2EE">De Boekenzoeker</h2>
 <p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Lezen op niveau in de schoolbibliotheek. Kinderen vinden zelf het perfecte boek, op basis van leesniveau, lijst en categorie.</p>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">app</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">UX/UI</li><li style="border:1px solid #1F2A22;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.08em;color:#A9B3AB">onderwijs</li></ul>
 <a class="dk-more" href="https://akshaykumar.nl/boekenzoeker" target="_blank" rel="noopener" style="font-size:13px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;min-height:44px"><span class="dk-bar"></span>bekijk project</a>
 </div></article>
-<article id="plog-de-dag" class="dk-proj pf-card pf-s" data-cats="web branding" style="display:flex;flex-direction:column;gap:24px">
+<article id="plog-de-dag" class="dk-proj pf-card" data-cats="web branding">
 <div class="dk-tilt"><div class="dk-tilt-in" style="position:relative">
 <a href="https://akshaykumar.nl/plog-de-dag" target="_blank" rel="noopener" aria-label="Bekijk Plog de dag" class="dk-card-img" style="display:block;aspect-ratio:13 / 10"><img src="https://cdn.myportfolio.com/429d12a6-4cd6-400d-b967-771ab6b6248a/d5a043de-aab0-40d0-ba66-3792ee82d306_rwc_13x0x2973x2230x1280.png?h=37d8b6a2d9b6736fb38f648d2d641326" alt="Plog de dag: mobiele website over zwerfafval rapen tijdens het hardlopen" loading="lazy"></a>
 <div class="dk-glare" aria-hidden="true"></div>
 </div></div>
-<div style="display:flex;flex-direction:column;gap:14px">
+<div class="pf-text">
 <p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400"><span style="color:#00FF0D">04</span> · website · 2026</p>
 <h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#EEF2EE">Plog de dag</h2>
 <p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Verzamel zoveel mogelijk zwerfafval tijdens je hardloopronde door de stad. Een frisse, groene merkbeleving rond ploggen.</p>
@@ -277,11 +275,13 @@ document.querySelectorAll('.dk-tilt').forEach(function(el){
  el.addEventListener('pointerleave',function(){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');});
 });
 var grid=document.getElementById('pfGrid'),cards=[].slice.call(grid.querySelectorAll('.pf-card'));
+function layout(){var v=cards.filter(function(c){return !c.classList.contains('pf-hide');});cards.forEach(function(c){c.classList.remove('pf-flip');});v.forEach(function(c,i){if(i%2)c.classList.add('pf-flip');var n=c.querySelector('p span');if(n)n.textContent=('0'+(i+1)).slice(-2);});}
+layout();
 document.querySelectorAll('.pf-filter').forEach(function(b){b.addEventListener('click',function(){
  var f=b.getAttribute('data-f');
  document.querySelectorAll('.pf-filter').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
- grid.classList.toggle('pf-filtered',f!=='all');
  cards.forEach(function(c){c.classList.toggle('pf-hide',f!=='all'&&c.getAttribute('data-cats').split(' ').indexOf(f)<0);});
+ layout();
 });});
 if(!reduce&&'IntersectionObserver' in window){
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.12});
