@@ -445,6 +445,24 @@ window.addEventListener('resize',function(){if(window.innerWidth>700)set(false);
 
 <script>
 (function(){
+var h=document.querySelector('.dk-h1'),w=h&&h.querySelector('.dk-word');if(!h||!w)return;
+var cv=document.createElement('canvas').getContext('2d'),FAM="'Syne','Arial Black',sans-serif",T='Daak',B=200;
+function fit(){
+ cv.font='800 '+B+'px '+FAM;
+ if('letterSpacing' in cv)cv.letterSpacing=(-0.04*B)+'px';
+ var m=cv.measureText(T),ink=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
+ if(!(ink>0))return;
+ var cw=h.clientWidth,k=cw/ink;
+ h.style.setProperty('font-size',(B*k).toFixed(2)+'px','important');
+ w.style.marginLeft=(m.actualBoundingBoxLeft*k).toFixed(2)+'px';
+}
+fit();
+if(document.fonts&&document.fonts.load){document.fonts.load('800 100px Syne').then(fit,fit);document.fonts.ready.then(fit);}
+window.addEventListener('resize',fit);
+})();
+</script>
+<script>
+(function(){
 var nav=document.querySelector('.dk-nav');if(!nav)return;
 function s(){nav.classList.toggle('is-scrolled',window.scrollY>8);}
 s();window.addEventListener('scroll',s,{passive:true});
