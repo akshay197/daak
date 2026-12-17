@@ -2,6 +2,12 @@
 <title>Contact — Daak</title>
 <meta name="description" content="Start je project met Daak. Stuur ons een bericht en we reageren binnen één werkdag.">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000E01">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23000E01'%2F%3E%3Ctext%20x%3D'32'%20y%3D'47'%20font-size%3D'42'%20font-weight%3D'800'%20text-anchor%3D'middle'%20fill%3D'%2300FF0D'%20font-family%3D'Arial%20Black%2CArial%2Csans-serif'%3ED%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Daak">
+<meta property="og:title" content="Contact — Daak"><meta property="og:description" content="Start je project met Daak. Stuur ons een bericht en we reageren binnen één werkdag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;600;700;800&amp;display=swap">
 <style>
 body{margin:0;background:#000E01;color:#C9D1CA}
@@ -177,8 +183,30 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .ct-ok{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-block:16px}
 .ct-ok[hidden]{display:none}
 @media (hover:none){.ct-send:hover{transform:none;box-shadow:none}}
+</style><style id="ux">
+/* ===== UX: vaste header, toegankelijkheid, gebruiksgemak ===== */
+:root{--nav-h:76px;padding-top:0}
+@media (max-width:700px){:root{--nav-h:80px}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.skip-link{position:absolute;left:16px;top:-80px;z-index:100;background:#00FF0D;color:#000E01!important;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;transition:top .2s ease}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.dk-wrap{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))!important}
+.dk-nav{position:fixed!important;top:0;left:0;right:0;z-index:60;box-sizing:border-box;min-height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-block:calc(16px + env(safe-area-inset-top,0px)) 16px!important;padding-inline:max(clamp(16px,4vw,48px),calc((100% - 1200px)/2 + clamp(16px,4vw,48px)),env(safe-area-inset-left),env(safe-area-inset-right));background:rgba(0,14,1,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s ease,background .3s ease}
+.dk-nav.is-scrolled{border-bottom-color:#1C2A1E;background:rgba(0,14,1,.95)}
+.dk-nav.is-open{background:#000E01;max-height:100vh;max-height:100dvh;overflow-y:auto}
+.dk-nav-links a{display:inline-flex;align-items:center;min-height:44px}
+.dk-nav-links a.dk-u::after{bottom:8px}
+.dk-cta:active,.ct-send:active{transform:scale(.97)}
+.ds-side{top:calc(var(--nav-h) + 24px)!important}
+.pf-ticker:hover .pf-track{animation-play-state:paused}
+.ct-field input::placeholder,.ct-field textarea::placeholder{color:#7D897F}
+.ct-field input[aria-invalid="true"],.ct-field textarea[aria-invalid="true"]{border-color:#FF6B6B}
+.ct-fe{margin:0;font-size:13px;line-height:1.5;color:#FFB4B4}
 </style></head><body>
 <div class="dk" id="dkRoot" style="--neon:#00FF0D;--line:#7F5301;--line-hi:#B87A0A;position:relative;overflow:hidden;background:#000E01;color:#C9D1CA;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:300;min-height:100vh">
+<a class="skip-link" href="#main">Ga naar inhoud</a>
 
 <div class="dk-frame dk-par1" aria-hidden="true" style="left:-24px;top:28px;width:calc(50% - 470px + 280px);height:520px;border-left:0"></div>
 <div class="dk-frame dk-par2" aria-hidden="true" style="right:-24px;top:420px;width:calc(50% - 600px + 360px);height:200px;border-right:0"></div>
@@ -209,6 +237,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 </nav>
 
+<main id="main" tabindex="-1" style="outline:none">
 <header class="dk-hero" style="position:relative;padding-block:clamp(24px,5vw,64px) clamp(32px,5vw,56px);text-align:center">
 <p class="dk-in" style="margin:0 0 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8F9A91;font-weight:400">start je project</p>
 <h1 class="dk-head dk-in2" style="margin:0 auto;max-width:900px;font-weight:800;font-size:clamp(40px,7.4vw,92px);line-height:1;letter-spacing:-.04em;color:#C9D1CA">vertel ons over<br><span style="color:#00FF0D">jouw plannen.</span></h1>
@@ -238,6 +267,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 </section>
 
+</main>
 <footer style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px;border-top:1px solid #1C2A1E;font-size:13px;color:#8F9A91;font-weight:400">
 <span>© 2026 Daak · websites &amp; branding op maat</span>
 <span>Amsterdam · KvK coming soon</span>
@@ -262,10 +292,15 @@ window.addEventListener('resize',function(){if(window.innerWidth>700)set(false);
 var SB_URL='https://tjhiwjajbriuwldkhoxd.supabase.co',SB_KEY='sb_publishable_Fv3Z_i36yExMVsFokCa8nA_jOLSJLly';
 var f=document.getElementById('ctForm'),err=document.getElementById('ctErr'),btn=document.getElementById('ctSend'),ok=document.getElementById('ctOk');
 function fail(m){err.textContent=m;err.hidden=false;}
+var fields=[['naam','Vul je naam in.'],['email','Vul een geldig e-mailadres in.'],['onderwerp','Vul een onderwerp in.'],['bericht','Schrijf een bericht.']];
+function clearErr(el){el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');var n=document.getElementById(el.id+'Err');if(n)n.remove();}
+fields.forEach(function(p){var el=f[p[0]];el.addEventListener('input',function(){clearErr(el);});});
 f.addEventListener('submit',function(e){
  e.preventDefault();err.hidden=true;
  if(f.website.value)return; // honeypot: bots vullen dit in
- if(!f.checkValidity()){f.reportValidity();return;}
+ var bad=null;
+ fields.forEach(function(p){var el=f[p[0]];clearErr(el);if(!el.value.trim()||!el.checkValidity()){el.setAttribute('aria-invalid','true');var m=document.createElement('p');m.id=el.id+'Err';m.className='ct-fe';m.textContent=p[1];el.setAttribute('aria-describedby',m.id);el.parentNode.appendChild(m);if(!bad)bad=el;}});
+ if(bad){bad.focus();return;}
  var last=+localStorage.getItem('daakContactTs')||0;
  if(Date.now()-last<30000){fail('Je hebt zojuist al een bericht verstuurd. Wacht even en probeer het opnieuw.');return;}
  var body={naam:f.naam.value.trim(),email:f.email.value.trim(),bedrijf:f.bedrijf.value.trim()||null,onderwerp:f.onderwerp.value.trim(),bericht:f.bericht.value.trim()};
@@ -277,6 +312,18 @@ f.addEventListener('submit',function(e){
   f.hidden=true;ok.hidden=false;ok.focus();
  })
  .catch(function(){fail('Versturen is niet gelukt. Controleer je gegevens en probeer het opnieuw.');btn.disabled=false;btn.textContent='Versturen';});
+});
+})();
+</script>
+<script>
+(function(){
+var nav=document.querySelector('.dk-nav');if(!nav)return;
+function s(){nav.classList.toggle('is-scrolled',window.scrollY>8);}
+s();window.addEventListener('scroll',s,{passive:true});
+document.addEventListener('click',function(e){
+ if(!nav.classList.contains('is-open')||nav.contains(e.target))return;
+ nav.classList.remove('is-open');var b=document.getElementById('dkBurger');
+ if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');}
 });
 })();
 </script>
