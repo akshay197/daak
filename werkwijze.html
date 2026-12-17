@@ -79,7 +79,7 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 .dk-ring span:nth-child(3){transform:rotateY(120deg)}
 .dk-ring span:nth-child(4){transform:rotateX(90deg)}
 @keyframes dkSpin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
-.dk-flipbtn{background:none;border:1px solid #2A3A2C;color:#C9D1CA;border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;align-self:flex-start;transition:border-color .3s ease,color .3s ease}
+.dk-flipbtn{background:none;border:1px solid #2A3A2C;color:#C9D1CA;border-radius:12px;padding:10px 16px;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;align-self:flex-start;transition:border-color .3s ease,color .3s ease}
 .dk-flipbtn:hover{border-color:var(--neon);color:var(--neon)}
 
 /* process steps */
@@ -95,7 +95,7 @@ a{color:#C9D1CA}a:hover{color:#FFFFFF}
 @media (prefers-reduced-motion:reduce){.dk *,.dk *::after{transition:none!important;animation:none!important}}
 </style>
 <style>
-.pf-filter{background:none;border:1px solid #2A3A2C;color:#C9D1CA;border-radius:999px;padding:10px 20px;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.pf-filter{background:none;border:1px solid #2A3A2C;color:#C9D1CA;border-radius:12px;padding:10px 20px;min-height:44px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
 .pf-filter:hover{border-color:var(--neon);color:var(--neon)}
 .pf-filter[aria-pressed="true"]{background:var(--neon);border-color:var(--neon);color:#000E01;font-weight:700}
 .pf-card{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -119,7 +119,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .dk a,.dk button{-webkit-tap-highlight-color:transparent}
 .dk-cta{text-decoration:none}
 .dk-more{text-decoration:none}
-.dk-burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;flex:none;border:1px solid #2A3A2C;border-radius:999px;background:none;cursor:pointer;color:#00FF0D;padding:0}
+.dk-burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;flex:none;border:1px solid #2A3A2C;border-radius:12px;background:none;cursor:pointer;color:#00FF0D;padding:0}
 .dk-burger span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .25s}
 .dk-burger span::before,.dk-burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}
 .dk-burger span::before{top:-7px}.dk-burger span::after{top:7px}
@@ -129,7 +129,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .dk-menu{display:none;flex:1 0 100%;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:#070F08;padding:4px 20px 20px}
 .dk-menu a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;border-bottom:1px solid #1C2A1E;text-decoration:none;font-size:18px;font-weight:600;color:#EEF2EE}
 .dk-menu a.is-current{color:#00FF0D}
-.dk-menu a.dk-cta{margin-top:18px;border:0;justify-content:center;background:#00FF0D;color:#000E01;font-weight:700;border-radius:999px}
+.dk-menu a.dk-cta{margin-top:18px;border:0;justify-content:center;background:#00FF0D;color:#000E01;font-weight:700;border-radius:12px}
 @media (min-width:701px){.dk-menu{display:none!important}}
 @media (max-width:1100px){
  .dk-h1{font-size:min(22vw,260px)!important}
@@ -176,7 +176,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 @media (max-width:700px){:root{--nav-h:80px}}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.skip-link{position:absolute;left:16px;top:-80px;z-index:100;background:#00FF0D;color:#000E01!important;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;transition:top .2s ease}
+.skip-link{position:absolute;left:16px;top:-80px;z-index:100;background:#00FF0D;color:#000E01!important;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;transition:top .2s ease}
 .skip-link:focus{top:12px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .dk-wrap{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))!important}
@@ -211,7 +211,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
 <a class="dk-u" href="over-ons.html">over ons</a>
 <a class="dk-u" href="contact.html">contact</a>
 </div>
-<a class="dk-cta dk-nav-cta" href="contact.html" style="background:#00FF0D;color:#000E01;font-weight:700;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center">start je project</a>
+<a class="dk-cta dk-nav-cta" href="contact.html" style="background:#00FF0D;color:#000E01;font-weight:700;padding:12px 20px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center">start je project</a>
 <button class="dk-burger" id="dkBurger" type="button" aria-expanded="false" aria-controls="dkMenu" aria-label="Open menu"><span></span></button>
 </div>
 <div class="dk-menu" id="dkMenu">
@@ -304,7 +304,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
 <section style="display:flex;flex-direction:column;gap:28px;padding-block:clamp(24px,5vw,56px) clamp(96px,12vw,160px);max-width:680px">
 <h2 class="dk-head" style="margin:0;font-weight:800;font-size:clamp(42px,6.4vw,80px);line-height:1;letter-spacing:-.04em;color:#C9D1CA">jouw project<br><span style="color:#00FF0D">is de volgende.</span></h2>
 <p style="margin:0;font-size:18px;line-height:1.7">Vertel ons over je plannen. We reageren binnen één werkdag met een eerste idee en een duidelijke prijs.</p>
-<div><a class="dk-cta" href="contact.html" style="background:#00FF0D;color:#000E01;font-weight:700;padding:16px 28px;border-radius:999px;min-height:52px;display:inline-flex;align-items:center;font-size:16px">start je project</a></div>
+<div><a class="dk-cta" href="contact.html" style="background:#00FF0D;color:#000E01;font-weight:700;padding:16px 28px;border-radius:12px;min-height:52px;display:inline-flex;align-items:center;font-size:16px">start je project</a></div>
 </section>
 
 </main>
